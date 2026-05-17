@@ -1,0 +1,1833 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全栈开发助手 - 产品介绍</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Reset & Variables */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            --color-primary: #3B82F6;
+            --color-primary-hover: #2563EB;
+            --color-primary-light: #EFF6FF;
+            --color-secondary: #8B5CF6;
+            --color-secondary-light: #F5F3FF;
+            --color-success: #10B981;
+            --color-success-light: #ECFDF5;
+            --color-warning: #F59E0B;
+            --color-warning-light: #FFFBEB;
+            --color-danger: #EF4444;
+            --color-accent-coral: #FF6B6B;
+            --color-accent-teal: #14B8A6;
+            --color-text: #1F2937;
+            --color-text-secondary: #6B7280;
+            --color-text-muted: #9CA3AF;
+            --color-surface: #FFFFFF;
+            --color-surface-hover: #F8FAFC;
+            --color-border: #E2E8F0;
+            --color-background: #F8FAFF;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            --radius: 12px;
+            --radius-lg: 16px;
+            --radius-xl: 24px;
+            --shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 12px 40px rgba(0, 0, 0, 0.12);
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+        }
+
+        /* Header */
+        .header {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--color-border);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 16px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .logo-icon svg {
+            width: 20px;
+            height: 20px;
+            stroke: white;
+            fill: none;
+        }
+
+        .logo-text {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--color-text);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--color-text-secondary);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--color-primary);
+        }
+
+        .cta-btn {
+            padding: 10px 24px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.2s;
+        }
+
+        .cta-btn:hover {
+            background: var(--color-primary-hover);
+            box-shadow: 0 4px 12px rgba(59, 130, 246, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 160px 40px 100px;
+            text-align: center;
+            background: linear-gradient(180deg, var(--color-background) 0%, rgba(239, 246, 255, 0.5) 100%);
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 24px;
+        }
+
+        .hero h1 {
+            font-size: 56px;
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 20px;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto 40px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            padding: 16px 32px;
+            background: var(--color-primary);
+            color: white;
+            border: none;
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-primary:hover {
+            background: var(--color-primary-hover);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-secondary {
+            padding: 16px 32px;
+            background: var(--color-surface);
+            color: var(--color-text);
+            border: 2px solid var(--color-border);
+            border-radius: var(--radius);
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--color-primary);
+            color: var(--color-primary);
+        }
+
+        /* Section */
+        .section {
+            padding: 100px 40px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 64px;
+        }
+
+        .section-badge {
+            display: inline-flex;
+            padding: 6px 14px;
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+            border-radius: 100px;
+            font-size: 13px;
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .section-title {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 16px;
+            letter-spacing: -0.02em;
+        }
+
+        .section-desc {
+            font-size: 18px;
+            color: var(--color-text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .feature-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            transition: all 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: transparent;
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon.blue { background: var(--color-primary-light); color: var(--color-primary); }
+        .feature-icon.purple { background: var(--color-secondary-light); color: var(--color-secondary); }
+        .feature-icon.green { background: var(--color-success-light); color: var(--color-success); }
+        .feature-icon.orange { background: var(--color-warning-light); color: var(--color-warning); }
+
+        .feature-card h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .feature-card p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Agent Architecture - Apple Style */
+        .architecture {
+            background: linear-gradient(180deg, #1d1d1f 0%, #0a0a0a 100%);
+            border-radius: 0;
+            padding: 120px 40px;
+            color: white;
+            margin: 0 -40px;
+        }
+
+        .architecture .section-header { margin-bottom: 80px; }
+        .architecture .section-badge { 
+            background: rgba(255, 255, 255, 0.08); 
+            color: rgba(255, 255, 255, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .architecture .section-title { 
+            color: white; 
+            font-size: 56px;
+            letter-spacing: -0.03em;
+        }
+        .architecture .section-desc { 
+            color: rgba(255, 255, 255, 0.5); 
+            font-size: 21px;
+        }
+
+        /* Agent Showcase */
+        .agent-showcase {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .agent-showcase-item {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+            padding: 80px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .agent-showcase-item:last-child {
+            border-bottom: none;
+        }
+
+        .agent-showcase-item:nth-child(even) {
+            direction: rtl;
+        }
+
+        .agent-showcase-item:nth-child(even) > * {
+            direction: ltr;
+        }
+
+        .agent-label {
+            display: inline-block;
+            font-size: 13px;
+            font-weight: 600;
+            color: rgba(255, 255, 255, 0.4);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
+
+        .agent-showcase-content h3 {
+            font-size: 40px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 8px;
+            letter-spacing: -0.02em;
+        }
+
+        .agent-tagline {
+            font-size: 21px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 24px;
+        }
+
+        .agent-desc {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.7);
+            line-height: 1.6;
+            margin-bottom: 32px;
+        }
+
+        .agent-highlights {
+            list-style: none;
+            padding: 0;
+        }
+
+        .agent-highlights li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .agent-highlights li:last-child {
+            border-bottom: none;
+        }
+
+        .highlight-icon {
+            font-size: 18px;
+        }
+
+        .agent-highlights span:last-child {
+            font-size: 15px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Visual Cards */
+        .agent-showcase-visual {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .visual-card {
+            width: 320px;
+            height: 320px;
+            border-radius: 32px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .orchestrator-visual {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+        }
+
+        .prototype-visual {
+            background: linear-gradient(135deg, #2d1b4e 0%, #1a1a2e 100%);
+        }
+
+        .code-visual {
+            background: linear-gradient(135deg, #0d2137 0%, #1a1a2e 100%);
+            padding: 32px;
+            align-items: flex-start;
+            justify-content: flex-start;
+        }
+
+        .validator-visual {
+            background: linear-gradient(135deg, #1a2e1a 0%, #1a1a2e 100%);
+        }
+
+        .visual-icon {
+            font-size: 48px;
+            position: absolute;
+            top: 32px;
+            left: 32px;
+        }
+
+        /* Orchestrator Rings */
+        .visual-rings {
+            position: relative;
+            width: 200px;
+            height: 200px;
+        }
+
+        .ring {
+            position: absolute;
+            border: 2px solid rgba(59, 130, 246, 0.3);
+            border-radius: 50%;
+            animation: pulse-ring 3s ease-in-out infinite;
+        }
+
+        .ring-1 {
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            animation-delay: 0s;
+        }
+
+        .ring-2 {
+            width: 70%;
+            height: 70%;
+            top: 15%;
+            left: 15%;
+            border-color: rgba(139, 92, 246, 0.3);
+            animation-delay: 0.5s;
+        }
+
+        .ring-3 {
+            width: 40%;
+            height: 40%;
+            top: 30%;
+            left: 30%;
+            border-color: rgba(236, 72, 153, 0.3);
+            animation-delay: 1s;
+        }
+
+        @keyframes pulse-ring {
+            0%, 100% { transform: scale(1); opacity: 0.5; }
+            50% { transform: scale(1.05); opacity: 1; }
+        }
+
+        /* Prototype Grid */
+        .visual-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            width: 120px;
+            height: 120px;
+            margin-top: 80px;
+        }
+
+        .grid-item {
+            background: rgba(236, 72, 153, 0.3);
+            border-radius: 8px;
+            animation: grid-pulse 2s ease-in-out infinite;
+        }
+
+        .grid-item:nth-child(1) { animation-delay: 0s; }
+        .grid-item:nth-child(2) { animation-delay: 0.2s; }
+        .grid-item:nth-child(3) { animation-delay: 0.4s; }
+        .grid-item:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes grid-pulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; }
+        }
+
+        /* Code Block */
+        .code-block {
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+            margin-top: 80px;
+        }
+
+        .code-line {
+            white-space: nowrap;
+        }
+
+        .code-line.indent {
+            padding-left: 24px;
+        }
+
+        .code-keyword { color: #ff79c6; }
+        .code-func { color: #50fa7b; }
+        .code-param { color: #f8f8f2; }
+        .code-type { color: #8be9fd; }
+        .code-string { color: #6272a4; }
+
+        /* Validation Meter */
+        .validation-meter {
+            text-align: center;
+        }
+
+        .meter-ring {
+            position: relative;
+            width: 160px;
+            height: 160px;
+        }
+
+        .meter-ring svg {
+            transform: rotate(-90deg);
+        }
+
+        .meter-value {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 48px;
+            font-weight: 800;
+            color: white;
+        }
+
+        .meter-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 16px;
+        }
+
+        /* Skills Inline */
+        .agent-skills-inline {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .skill-badge {
+            padding: 8px 16px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 100px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.8);
+        }
+
+        /* Stats Inline */
+        .agent-stats-inline {
+            display: flex;
+            gap: 32px;
+        }
+
+        .stat-inline {
+            text-align: left;
+        }
+
+        .stat-inline strong {
+            display: block;
+            font-size: 36px;
+            font-weight: 700;
+            color: white;
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+
+        .stat-inline span {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        /* Constraints */
+        .agent-constraints {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .constraint {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .constraint-icon {
+            font-size: 16px;
+        }
+
+        .constraint code {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+            font-size: 13px;
+        }
+
+        /* Validation Breakdown */
+        .validation-breakdown {
+            margin-bottom: 24px;
+        }
+
+        .breakdown-item {
+            margin-bottom: 16px;
+        }
+
+        .breakdown-bar {
+            height: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 3px;
+            overflow: hidden;
+            margin-bottom: 8px;
+        }
+
+        .bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #10B981, #14B8A6);
+            border-radius: 3px;
+        }
+
+        .breakdown-info {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13px;
+        }
+
+        .breakdown-name {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .breakdown-count {
+            color: rgba(255, 255, 255, 0.8);
+            font-weight: 600;
+        }
+
+        /* Collaboration Summary */
+        .collab-summary {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 80px;
+            padding-top: 80px;
+            border-top: 1px solid rgba(255, 255, 255, 0.06);
+        }
+
+        .collab-summary-content {
+            max-width: 500px;
+        }
+
+        .collab-summary-content h3 {
+            font-size: 32px;
+            font-weight: 700;
+            color: white;
+            margin-bottom: 16px;
+        }
+
+        .collab-summary-content p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.6);
+            line-height: 1.6;
+        }
+
+        .collab-dots {
+            display: flex;
+            gap: 16px;
+        }
+
+        .collab-dot {
+            width: 64px;
+            height: 64px;
+            border-radius: 50%;
+            animation: dot-float 3s ease-in-out infinite;
+            animation-delay: calc(var(--delay) * 0.5s);
+        }
+
+        .collab-dot:nth-child(1) { background: linear-gradient(135deg, #3B82F6, #8B5CF6); }
+        .collab-dot:nth-child(2) { background: linear-gradient(135deg, #FF6B6B, #FF8E53); }
+        .collab-dot:nth-child(3) { background: linear-gradient(135deg, #10B981, #14B8A6); }
+        .collab-dot:nth-child(4) { background: linear-gradient(135deg, #F59E0B, #FFA726); }
+
+        @keyframes dot-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+
+        /* Glassmorphism Icons */
+        .glass-icon {
+            width: 36px;
+            height: 36px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: rgba(255, 255, 255, 0.9);
+            flex-shrink: 0;
+        }
+
+        .glass-icon-lg {
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            position: absolute;
+            top: 32px;
+            left: 32px;
+        }
+
+        .glass-icon-sm {
+            width: 24px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .glass-icon-sm.check {
+            background: rgba(16, 185, 129, 0.15);
+            border-color: rgba(16, 185, 129, 0.25);
+            color: #10B981;
+        }
+
+        .skill-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .skill-badge svg {
+            opacity: 0.8;
+        }
+
+        .constraint-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .constraint {
+            align-items: center;
+        }
+
+        .highlight-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Workflow */
+        .workflow-steps {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 32px;
+        }
+
+        .workflow-step {
+            text-align: center;
+            position: relative;
+        }
+
+        .workflow-step::after {
+            content: '';
+            position: absolute;
+            top: 40px;
+            right: -16px;
+            width: 32px;
+            height: 2px;
+            background: var(--color-border);
+        }
+
+        .workflow-step:last-child::after {
+            display: none;
+        }
+
+        .step-number {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+            font-size: 32px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .workflow-step h3 {
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 12px;
+        }
+
+        .workflow-step p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+        }
+
+        /* Advantages */
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+
+        .advantage-card {
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            padding: 32px;
+            display: flex;
+            gap: 20px;
+        }
+
+        .advantage-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            background: var(--color-success-light);
+            color: var(--color-success);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .advantage-content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .advantage-content p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+        }
+
+        /* How to Use */
+        .usage-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .usage-step {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-xl);
+            padding: 24px;
+        }
+
+        .usage-step-num {
+            width: 36px;
+            height: 36px;
+            background: var(--color-primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+
+        .usage-step-content h3 {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .usage-step-content p {
+            font-size: 14px;
+            color: var(--color-text-secondary);
+            line-height: 1.7;
+        }
+
+        .usage-step-content code {
+            background: var(--color-surface-hover);
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-family: 'SF Mono', 'Fira Code', monospace;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            text-align: center;
+            padding: 100px 40px;
+            background: linear-gradient(180deg, var(--color-background) 0%, var(--color-primary-light) 100%);
+        }
+
+        .cta-section h2 {
+            font-size: 40px;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+
+        .cta-section p {
+            font-size: 18px;
+            color: var(--color-text-secondary);
+            margin-bottom: 32px;
+        }
+
+        /* Footer */
+        .footer {
+            padding: 40px;
+            text-align: center;
+            border-top: 1px solid var(--color-border);
+            color: var(--color-text-muted);
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 36px; }
+            .features-grid, .workflow-steps, .advantages-grid { grid-template-columns: 1fr; }
+            .architecture { padding: 60px 20px; margin: 0 -20px; }
+            .architecture .section-title { font-size: 36px; }
+            .agent-showcase-item { 
+                grid-template-columns: 1fr; 
+                gap: 40px;
+                padding: 40px 0;
+            }
+            .agent-showcase-item:nth-child(even) {
+                direction: ltr;
+            }
+            .agent-showcase-content h3 { font-size: 28px; }
+            .visual-card { width: 280px; height: 280px; }
+            .collab-summary { 
+                flex-direction: column; 
+                gap: 40px;
+                text-align: center;
+            }
+            .nav-links { display: none; }
+            .workflow-step::after { display: none; }
+        }
+
+        /* Prototypes Section */
+        .prototypes-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        @media (max-width: 768px) { .prototypes-grid { grid-template-columns: 1fr; } }
+
+        .prototype-card {
+            display: flex;
+            flex-direction: row;
+            background: var(--color-surface);
+            border: 1px solid var(--color-border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .prototype-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--color-primary);
+        }
+
+        .prototype-preview {
+            width: 120px;
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+
+        .prototype-preview::before {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            top: -20px;
+            right: -20px;
+        }
+
+        .prototype-preview::after {
+            content: '';
+            position: absolute;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            bottom: -15px;
+            left: -15px;
+        }
+
+        .prototype-icon {
+            width: 44px;
+            height: 44px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            position: relative;
+            z-index: 1;
+        }
+
+        .prototype-icon svg {
+            width: 22px;
+            height: 22px;
+            stroke: white;
+            fill: none;
+        }
+
+        .prototype-content {
+            flex: 1;
+            padding: 16px 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .prototype-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            line-height: 1.4;
+            color: var(--color-text);
+        }
+
+        .prototype-desc {
+            font-size: 12px;
+            color: var(--color-text-secondary);
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+
+        .prototype-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .prototype-tag {
+            padding: 2px 8px;
+            background: var(--color-primary-light);
+            color: var(--color-primary);
+            border-radius: 4px;
+            font-size: 10px;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <span class="logo-text">全栈开发助手</span>
+            </div>
+            <nav class="nav-links">
+                <a href="#features">核心功能</a>
+                <a href="#architecture">架构设计</a>
+                <a href="#workflow">工作流程</a>
+                <a href="#advantages">模式优势</a>
+                <a href="#usage">使用指南</a>
+            </nav>
+            <a href="agent-ui/index.html" class="cta-btn">立即体验</a>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-badge">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            Multi-Agent 协作架构
+        </div>
+        <h1>AI驱动的<br><span>全栈应用开发</span></h1>
+        <p>采用多Agent协作模式，从需求分析到原型设计，从代码生成到质量验证，全流程智能化，让应用开发更高效、更规范。</p>
+        <div class="hero-actions">
+            <a href="agent-ui/index.html" class="btn-primary">
+                开始开发
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="5" y1="12" x2="19" y2="12"/>
+                    <polyline points="12 5 19 12 12 19"/>
+                </svg>
+            </a>
+            <a href="#architecture" class="btn-secondary">
+                了解架构
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="M12 16v-4M12 8h.01"/>
+                </svg>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="section" id="features">
+        <div class="section-header">
+            <span class="section-badge">核心功能</span>
+            <h2 class="section-title">全方位的开发能力</h2>
+            <p class="section-desc">从需求到部署，覆盖应用开发全生命周期</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon blue">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/>
+                        <line x1="12" y1="17" x2="12.01" y2="17"/>
+                    </svg>
+                </div>
+                <h3>智能需求分析</h3>
+                <p>支持模糊需求输入，AI自动拆解为业务背景、用户角色、功能模块、页面结构，生成结构化的需求文档。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon purple">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                </div>
+                <h3>原型自动生成</h3>
+                <p>基于分析结果，自动生成可交互的HTML原型，支持多轮调整，直到用户完全满意。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon green">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="16 18 22 12 16 6"/>
+                        <polyline points="8 6 2 12 8 18"/>
+                    </svg>
+                </div>
+                <h3>代码自动生成</h3>
+                <p>前后端代码一键生成，遵循最佳实践和编码规范，支持React+FastAPI技术栈。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon orange">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <h3>独立验证机制</h3>
+                <p>独立的验证Agent执行验收测试，确保代码质量和功能完整性，通过后才进入下一阶段。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon blue">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+                        <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+                    </svg>
+                </div>
+                <h3>部署包生成</h3>
+                <p>自动生成容器化部署包，包含Docker配置、部署脚本、运维文档，可直接用于生产环境。</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon purple">
+                    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <h3>历史任务管理</h3>
+                <p>自动保存开发历史，支持随时中断和继续，多任务并行管理，不丢失任何工作进度。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Architecture -->
+    <section class="section" id="architecture">
+        <div class="architecture">
+            <div class="section-header">
+                <span class="section-badge">Multi-Agent Architecture</span>
+                <h2 class="section-title">四个Agent，一个目标</h2>
+                <p class="section-desc">每个Agent专注于自己的领域，协作完成从需求到交付的全流程</p>
+            </div>
+
+            <!-- Agent Showcase -->
+            <div class="agent-showcase">
+                <!-- 主控Agent -->
+                <div class="agent-showcase-item orchestrator-showcase">
+                    <div class="agent-showcase-content">
+                        <span class="agent-label">Orchestrator</span>
+                        <h3>主控Agent</h3>
+                        <p class="agent-tagline">全流程的指挥家</p>
+                        <p class="agent-desc">协调三个专业Agent的协作，管理阶段转换，确保每个环节都经过用户确认和质量验证。</p>
+                        <ul class="agent-highlights">
+                            <li>
+                                <span class="highlight-icon glass-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                                </span>
+                                <span>强制确认机制，阶段切换绝不自动跳过</span>
+                            </li>
+                            <li>
+                                <span class="highlight-icon glass-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                                </span>
+                                <span>3次修复循环上限，超限请求人工介入</span>
+                            </li>
+                            <li>
+                                <span class="highlight-icon glass-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                                </span>
+                                <span>实时状态可视化，进度一目了然</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="agent-showcase-visual">
+                        <div class="visual-card orchestrator-visual">
+                            <div class="visual-icon glass-icon-lg">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12h8"/></svg>
+                            </div>
+                            <div class="visual-rings">
+                                <div class="ring ring-1"></div>
+                                <div class="ring ring-2"></div>
+                                <div class="ring ring-3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 原型Agent -->
+                <div class="agent-showcase-item prototype-showcase">
+                    <div class="agent-showcase-visual">
+                        <div class="visual-card prototype-visual">
+                            <div class="visual-icon glass-icon-lg">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="40" height="40"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+                            </div>
+                            <div class="visual-grid">
+                                <div class="grid-item"></div>
+                                <div class="grid-item"></div>
+                                <div class="grid-item"></div>
+                                <div class="grid-item"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-showcase-content">
+                        <span class="agent-label">Prototype Generator</span>
+                        <h3>原型Agent</h3>
+                        <p class="agent-tagline">让想法变成可见的界面</p>
+                        <p class="agent-desc">通过标准化的需求访谈，理解您的业务场景，生成美观优雅的可交互原型。</p>
+                        <div class="agent-skills-inline">
+                            <span class="skill-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="13.5" cy="6.5" r="2.5"/><circle cx="17.5" cy="10.5" r="2.5"/><circle cx="8.5" cy="7.5" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.93 0 1.5-.75 1.5-1.5 0-.39-.15-.74-.39-1.04-.23-.29-.38-.63-.38-1.01 0-.83.67-1.5 1.5-1.5H16c3.31 0 6-2.69 6-6 0-5.17-4.49-9-10-9z"/></svg>
+                                视觉规范
+                            </span>
+                            <span class="skill-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                                设计系统
+                            </span>
+                            <span class="skill-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4"/><circle cx="12" cy="12" r="1"/></svg>
+                                10种风格
+                            </span>
+                        </div>
+                        <div class="agent-stats-inline">
+                            <div class="stat-inline">
+                                <strong>12</strong>
+                                <span>问需求访谈</span>
+                            </div>
+                            <div class="stat-inline">
+                                <strong>8</strong>
+                                <span>项自检清单</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 代码Agent -->
+                <div class="agent-showcase-item code-showcase">
+                    <div class="agent-showcase-content">
+                        <span class="agent-label">Code Generator</span>
+                        <h3>代码Agent</h3>
+                        <p class="agent-tagline">规范驱动的代码工厂</p>
+                        <p class="agent-desc">内置严格的代码规范约束，确保生成的每一行代码都简洁、高效、可维护。</p>
+                        <div class="agent-skills-inline">
+                            <span class="skill-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                Python规范
+                            </span>
+                            <span class="skill-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                                TypeScript规范
+                            </span>
+                            <span class="skill-badge">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                                分层架构
+                            </span>
+                        </div>
+                        <div class="agent-constraints">
+                            <div class="constraint">
+                                <span class="constraint-icon glass-icon-sm">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                </span>
+                                <span>禁止 <code>any</code> 类型</span>
+                            </div>
+                            <div class="constraint">
+                                <span class="constraint-icon glass-icon-sm">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                                </span>
+                                <span>禁止 <code>console.log</code></span>
+                            </div>
+                            <div class="constraint">
+                                <span class="constraint-icon glass-icon-sm check">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><polyline points="20 6 9 17 4 12"/></svg>
+                                </span>
+                                <span>所有函数必须有类型注解</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-showcase-visual">
+                        <div class="visual-card code-visual">
+                            <div class="code-block">
+                                <div class="code-line"><span class="code-keyword">def</span> <span class="code-func">create_user</span>(<span class="code-param">data: UserCreate</span>) -> <span class="code-type">User</span>:</div>
+                                <div class="code-line indent"><span class="code-string">"""创建新用户"""</span></div>
+                                <div class="code-line indent"><span class="code-keyword">return</span> crud.create(db, data)</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 验证Agent -->
+                <div class="agent-showcase-item validator-showcase">
+                    <div class="agent-showcase-visual">
+                        <div class="visual-card validator-visual">
+                            <div class="validation-meter">
+                                <div class="meter-ring">
+                                    <svg viewBox="0 0 100 100">
+                                        <circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="8"/>
+                                        <circle cx="50" cy="50" r="45" fill="none" stroke="url(#gradient)" stroke-width="8" stroke-dasharray="283" stroke-dashoffset="0" stroke-linecap="round"/>
+                                        <defs>
+                                            <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                                <stop offset="0%" style="stop-color:#10B981"/>
+                                                <stop offset="100%" style="stop-color:#14B8A6"/>
+                                            </linearGradient>
+                                        </defs>
+                                    </svg>
+                                    <div class="meter-value">49</div>
+                                </div>
+                                <div class="meter-label">验收标准</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="agent-showcase-content">
+                        <span class="agent-label">Validator</span>
+                        <h3>验证Agent</h3>
+                        <p class="agent-tagline">独立的质量守门员</p>
+                        <p class="agent-desc">完全独立于代码生成，只为每个阶段设置合理、全面的验收标准，确保交付质量。</p>
+                        <div class="validation-breakdown">
+                            <div class="breakdown-item">
+                                <div class="breakdown-bar">
+                                    <div class="bar-fill" style="width: 24%"></div>
+                                </div>
+                                <div class="breakdown-info">
+                                    <span class="breakdown-name">阶段1</span>
+                                    <span class="breakdown-count">12项</span>
+                                </div>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="breakdown-bar">
+                                    <div class="bar-fill" style="width: 31%"></div>
+                                </div>
+                                <div class="breakdown-info">
+                                    <span class="breakdown-name">阶段2</span>
+                                    <span class="breakdown-count">15项</span>
+                                </div>
+                            </div>
+                            <div class="breakdown-item">
+                                <div class="breakdown-bar">
+                                    <div class="bar-fill" style="width: 45%"></div>
+                                </div>
+                                <div class="breakdown-info">
+                                    <span class="breakdown-name">阶段3</span>
+                                    <span class="breakdown-count">22项</span>
+                                </div>
+                            </div>
+                        </div>
+                        <ul class="agent-highlights">
+                            <li>
+                                <span class="highlight-icon glass-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="20 6 9 17 4 12"/></svg>
+                                </span>
+                                <span>必须项全部通过才算合格</span>
+                            </li>
+                            <li>
+                                <span class="highlight-icon glass-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                                </span>
+                                <span>结构化报告，问题可追溯</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collaboration Summary -->
+            <div class="collab-summary">
+                <div class="collab-summary-content">
+                    <h3>协作，而非竞争</h3>
+                    <p>每个Agent专注于自己的领域，通过主控Agent的协调，实现高效协作。验证Agent的独立性确保了质量的客观评估。</p>
+                </div>
+                <div class="collab-summary-visual">
+                    <div class="collab-dots">
+                        <div class="collab-dot" style="--delay: 0"></div>
+                        <div class="collab-dot" style="--delay: 1"></div>
+                        <div class="collab-dot" style="--delay: 2"></div>
+                        <div class="collab-dot" style="--delay: 3"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Workflow -->
+    <section class="section" id="workflow">
+        <div class="section-header">
+            <span class="section-badge">工作流程</span>
+            <h2 class="section-title">三阶段开发流程</h2>
+            <p class="section-desc">清晰的阶段划分，每阶段都有明确的交付物和验收标准</p>
+        </div>
+        <div class="workflow-steps">
+            <div class="workflow-step">
+                <div class="step-number">1</div>
+                <h3>需求与原型</h3>
+                <p>收集业务需求，智能拆解功能模块，生成可交互的HTML原型，支持多轮调整直至满意。</p>
+            </div>
+            <div class="workflow-step">
+                <div class="step-number">2</div>
+                <h3>系统开发</h3>
+                <p>基于确认的原型，自动生成前后端代码，执行功能验证，确保系统可正常运行。</p>
+            </div>
+            <div class="workflow-step">
+                <div class="step-number">3</div>
+                <h3>部署交付</h3>
+                <p>生成完整的容器化部署包，包含配置、脚本、文档，可直接用于生产环境部署。</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Advantages -->
+    <section class="section" id="advantages">
+        <div class="section-header">
+            <span class="section-badge">模式优势</span>
+            <h2 class="section-title">为什么选择多Agent协作</h2>
+            <p class="section-desc">相比单体Agent，多Agent协作模式具有显著优势</p>
+        </div>
+        <div class="advantages-grid">
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <div class="advantage-content">
+                    <h3>独立验证，确保质量</h3>
+                    <p>验证Agent独立于生成Agent，从第三方视角执行验收测试，避免"自己验收自己"的问题，确保交付质量。</p>
+                </div>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="10"/>
+                        <polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                </div>
+                <div class="advantage-content">
+                    <h3>阶段隔离，边界清晰</h3>
+                    <p>每个阶段有明确的输入输出，必须通过验收才能进入下一阶段，防止问题累积，降低返工成本。</p>
+                </div>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                        <circle cx="9" cy="7" r="4"/>
+                        <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                        <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                    </svg>
+                </div>
+                <div class="advantage-content">
+                    <h3>专业分工，各司其职</h3>
+                    <p>每个Agent专注于自己的领域，原型Agent擅长需求分析，代码Agent擅长开发，验证Agent擅长测试。</p>
+                </div>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <polyline points="23 4 23 10 17 10"/>
+                        <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/>
+                    </svg>
+                </div>
+                <div class="advantage-content">
+                    <h3>循环优化，持续改进</h3>
+                    <p>验证不通过时自动触发修复循环（最多3次），超过则请求人工介入，确保问题得到解决。</p>
+                </div>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                        <polyline points="14 2 14 8 20 8"/>
+                    </svg>
+                </div>
+                <div class="advantage-content">
+                    <h3>规范驱动，代码一致</h3>
+                    <p>所有Agent遵循统一的编码规范和设计标准，生成的代码风格一致，可维护性强。</p>
+                </div>
+            </div>
+            <div class="advantage-card">
+                <div class="advantage-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                    </svg>
+                </div>
+                <div class="advantage-content">
+                    <h3>可视化交互，体验友好</h3>
+                    <p>提供直观的图形化界面，实时显示进度和状态，用户可以随时查看、调整、确认。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prototypes -->
+    <section class="section" id="prototypes">
+        <div class="section-header">
+            <span class="section-badge">已生成原型</span>
+            <h2 class="section-title">原型作品集</h2>
+            <p class="section-desc">涵盖高校管理、数据分析、绩效考核等多种场景的可交互原型</p>
+        </div>
+        <div class="prototypes-grid">
+            <a href="https://lt787100593-cell.github.io/155-demo/index.html" target="_blank" class="prototype-card">
+                <div class="prototype-preview" style="background: linear-gradient(135deg, #1a4fa0 0%, #60A5FA 100%);">
+                    <div class="prototype-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M3 3h18v18H3z"/>
+                            <path d="M3 9h18M9 21V9"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="prototype-content">
+                    <h4 class="prototype-title">同济大学十五五规划执行态势看板</h4>
+                    <p class="prototype-desc">学校规划执行态势可视化，包含KPI指标、8个业务域推进、异常任务预警、部门分布与趋势分析。</p>
+                    <div class="prototype-tags">
+                        <span class="prototype-tag">ECharts</span>
+                        <span class="prototype-tag">数据看板</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://lt787100593-cell.github.io/annual-assessment/" target="_blank" class="prototype-card">
+                <div class="prototype-preview" style="background: linear-gradient(135deg, #7C3AED 0%, #A78BFA 100%);">
+                    <div class="prototype-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                            <circle cx="9" cy="7" r="4"/>
+                            <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                            <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="prototype-content">
+                    <h4 class="prototype-title">护理学院专任教师绩效考核管理系统</h4>
+                    <p class="prototype-desc">多角色绩效考核平台，支持教师、教学管理员、科研管理员、学院领导等角色登录与管理。</p>
+                    <div class="prototype-tags">
+                        <span class="prototype-tag">多角色</span>
+                        <span class="prototype-tag">绩效考核</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://lt787100593-cell.github.io/yjs-demo/" target="_blank" class="prototype-card">
+                <div class="prototype-preview" style="background: linear-gradient(135deg, #FF6B35 0%, #FF8C5A 100%);">
+                    <div class="prototype-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="prototype-content">
+                    <h4 class="prototype-title">研究生教育质量监控系统</h4>
+                    <p class="prototype-desc">研究生教育质量多维度监控，支持研究生、导师、管理员、院领导等角色，包含质量分析与预警功能。</p>
+                    <div class="prototype-tags">
+                        <span class="prototype-tag">质量监控</span>
+                        <span class="prototype-tag">多角色</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://lt787100593-cell.github.io/data-asset-catalog/" target="_blank" class="prototype-card">
+                <div class="prototype-preview" style="background: linear-gradient(135deg, #0891B2 0%, #22D3EE 100%);">
+                    <div class="prototype-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                            <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                            <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="prototype-content">
+                    <h4 class="prototype-title">高校数据资源目录</h4>
+                    <p class="prototype-desc">数据资产门户平台，支持数据搜索、浏览、申请，多角色切换（管理员、教师、学生），包含管理后台。</p>
+                    <div class="prototype-tags">
+                        <span class="prototype-tag">数据资产</span>
+                        <span class="prototype-tag">搜索</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://lt787100593-cell.github.io/czpb-demo/" target="_blank" class="prototype-card">
+                <div class="prototype-preview" style="background: linear-gradient(135deg, #059669 0%, #34D399 100%);">
+                    <div class="prototype-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                            <circle cx="12" cy="7" r="4"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="prototype-content">
+                    <h4 class="prototype-title">学生成长画像与精准支持分析平台</h4>
+                    <p class="prototype-desc">学生多维画像分析，支持精准支持策略制定，包含成长轨迹、学业分析、预警干预等功能。</p>
+                    <div class="prototype-tags">
+                        <span class="prototype-tag">学生画像</span>
+                        <span class="prototype-tag">精准支持</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://lt787100593-cell.github.io/xuekehuaxiang/index.html" target="_blank" class="prototype-card">
+                <div class="prototype-preview" style="background: linear-gradient(135deg, #003580 0%, #1890FF 100%);">
+                    <div class="prototype-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 20V10M12 20V4M6 20v-6"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="prototype-content">
+                    <h4 class="prototype-title">学科专业画像平台</h4>
+                    <p class="prototype-desc">学科多维度画像分析，包含门户首页、学科数据分析、ECharts可视化图表、专业评估等功能。</p>
+                    <div class="prototype-tags">
+                        <span class="prototype-tag">学科分析</span>
+                        <span class="prototype-tag">ECharts</span>
+                    </div>
+                </div>
+            </a>
+
+            <a href="https://lt787100593-cell.github.io/mba-analysis/" target="_blank" class="prototype-card">
+                <div class="prototype-preview" style="background: linear-gradient(135deg, #0C5FFF 0%, #4D8FFF 100%);">
+                    <div class="prototype-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="18" y1="20" x2="18" y2="10"/>
+                            <line x1="12" y1="20" x2="12" y2="4"/>
+                            <line x1="6" y1="20" x2="6" y2="14"/>
+                        </svg>
+                    </div>
+                </div>
+                <div class="prototype-content">
+                    <h4 class="prototype-title">复旦大学管理学院 MBA/EMBA 招生管理分析平台</h4>
+                    <p class="prototype-desc">MBA/EMBA招生数据分析，FineBI风格可视化，包含招生趋势、生源分析、转化漏斗等模块。</p>
+                    <div class="prototype-tags">
+                        <span class="prototype-tag">招生分析</span>
+                        <span class="prototype-tag">FineBI风格</span>
+                    </div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- How to Use -->
+    <section class="section" id="usage">
+        <div class="section-header">
+            <span class="section-badge">使用指南</span>
+            <h2 class="section-title">快速开始</h2>
+            <p class="section-desc">只需几步，即可开始您的全栈应用开发</p>
+        </div>
+        <div class="usage-steps">
+            <div class="usage-step">
+                <div class="usage-step-num">1</div>
+                <div class="usage-step-content">
+                    <h3>启动Agent</h3>
+                    <p>双击 <code>启动Agent.command</code> 文件，系统将自动启动Agent服务并打开浏览器界面。</p>
+                </div>
+            </div>
+            <div class="usage-step">
+                <div class="usage-step-num">2</div>
+                <div class="usage-step-content">
+                    <h3>选择需求模式</h3>
+                    <p>根据您的需求清晰度，选择 <strong>模糊需求设计</strong>（AI帮您拆解）或 <strong>明确需求设计</strong>（直接填写）。</p>
+                </div>
+            </div>
+            <div class="usage-step">
+                <div class="usage-step-num">3</div>
+                <div class="usage-step-content">
+                    <h3>描述您的需求</h3>
+                    <p>输入系统需求描述，上传相关文档（可选），AI将自动分析并生成结构化的需求拆解结果。</p>
+                </div>
+            </div>
+            <div class="usage-step">
+                <div class="usage-step-num">4</div>
+                <div class="usage-step-content">
+                    <h3>确认并调整原型</h3>
+                    <p>查看生成的原型预览，可以通过调整面板进行多轮修改，直到完全满意后确认。</p>
+                </div>
+            </div>
+            <div class="usage-step">
+                <div class="usage-step-num">5</div>
+                <div class="usage-step-content">
+                    <h3>生成代码并验证</h3>
+                    <p>确认原型后，系统自动生成前后端代码，并执行功能验证，确保系统可正常运行。</p>
+                </div>
+            </div>
+            <div class="usage-step">
+                <div class="usage-step-num">6</div>
+                <div class="usage-step-content">
+                    <h3>生成部署包</h3>
+                    <p>配置部署环境参数，系统生成完整的容器化部署包，包含配置、脚本和文档，可直接用于部署。</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-section">
+        <h2>开始您的第一个项目</h2>
+        <p>体验AI驱动的全栈开发，让创意快速变为现实</p>
+        <a href="agent-ui/index.html" class="btn-primary">
+            立即开始
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+            </svg>
+        </a>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>全栈开发助手 - 基于Multi-Agent协作架构的智能应用开发平台</p>
+    </footer>
+</body>
+</html>
